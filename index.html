@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elite Weather Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="aurora">
+
+<main>
+  <header class="top-bar">
+    <h1>🌌 Elite Weather Dashboard</h1>
+  </header>
+
+  <div class="search">
+    <input id="cityInput" placeholder="Search city..." />
+    <button id="searchBtn">Search</button>
+  </div>
+
+  <!-- Globe -->
+  <section class="globe-wrap">
+    <div class="globe">
+      <div class="globe-sphere"></div>
+    </div>
+  </section>
+
+  <!-- Main Weather -->
+  <section id="selected" class="hero hidden">
+    <div class="hero-bg"></div>
+    <div class="hero-glass">
+      <div class="hero-content"></div>
+    </div>
+  </section>
+
+  <h2 class="saved-title">Saved Cities</h2>
+  <div id="track" class="saved-track"></div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

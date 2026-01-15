@@ -1,0 +1,173 @@
+* {
+  box-sizing: border-box;
+}
+
+/* BACKGROUND */
+body.aurora {
+  background: radial-gradient(circle at top,#1b1f3b,#0f1220 45%,#090b14);
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui;
+  color: #e6e8eb;
+  padding: 28px;
+}
+
+/* MAIN */
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 32px;
+  border-radius: 26px;
+  backdrop-filter: blur(18px);
+  background: rgba(255,255,255,0.05);
+  box-shadow: 0 30px 80px rgba(0,0,0,.45);
+}
+
+/* TOP BAR */
+.top-bar {
+  display: flex;
+  align-items: center;
+}
+
+/* SEARCH */
+.search {
+  display: flex;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+input {
+  flex: 1;
+  padding: 15px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: white;
+}
+
+button {
+  padding: 15px 28px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg,#22d3ee,#6366f1);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* GLOBE */
+.globe-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.globe {
+  width: 220px;
+  height: 220px;
+}
+
+.globe-sphere {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: url("https://upload.wikimedia.org/wikipedia/commons/8/83/Equirectangular_projection_SW.jpg");
+  background-size: cover;
+  animation: spin 18s linear infinite;
+  box-shadow:
+    inset -30px 0 50px rgba(0,0,0,.6),
+    0 0 80px rgba(99,102,241,.6);
+}
+
+@keyframes spin {
+  to { transform: rotateY(360deg); }
+}
+
+/* HERO */
+.hero {
+  min-height: 420px;
+  border-radius: 26px;
+  overflow: hidden;
+  margin-bottom: 28px;
+  position: relative;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+}
+
+.bg-hot   { background: linear-gradient(160deg,#ff7a45,#1b1f3b); }
+.bg-cold  { background: linear-gradient(160deg,#3b82f6,#0f172a); }
+.bg-rain  { background: linear-gradient(160deg,#22d3ee,#1e293b); }
+.bg-cloud { background: linear-gradient(160deg,#64748b,#0f172a); }
+
+.hero-glass {
+  height: 100%;
+  padding: 28px;
+  backdrop-filter: blur(18px);
+  background: rgba(255,255,255,.08);
+}
+
+.weather-icon {
+  font-size: 64px;
+}
+
+.temp {
+  font-size: 64px;
+  font-weight: 700;
+}
+
+/* STATS */
+.stats {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 14px;
+}
+
+.stats div {
+  background: rgba(255,255,255,0.08);
+  padding: 12px;
+  border-radius: 14px;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* ===== SAVED CITIES – SKY BLUE ===== */
+
+.saved-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+}
+
+.city-card {
+  min-width: 190px;
+  padding: 18px;
+  border-radius: 20px;
+  cursor: pointer;
+
+  /* SKY BLUE GLASS */
+  background: linear-gradient(145deg, #0b2a3a, #0f3c5c);
+  border: 1px solid rgba(56,189,248,0.7);
+
+  box-shadow:
+    0 0 18px rgba(56,189,248,0.45),
+    inset 0 0 20px rgba(255,255,255,0.08);
+
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.city-card:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 0 32px rgba(56,189,248,0.75),
+    inset 0 0 28px rgba(255,255,255,0.12);
+}
+
+.hidden {
+  display: none;
+}
